@@ -1,3 +1,4 @@
+
 package org.example;
 
 // In a separate (adjacent) file, create a Student class with two public members:
@@ -12,10 +13,23 @@ public class BetterStudentManager {
 
     public void addStudent(String name, double grade) {
         // This method should add a new student to the list of students
+        students.add(new Student(name, grade));
     }
 
     public void removeStudent(String name) {
         // This method should remove the student with the given name from the list of students
+        boolean removed = false;
+        for (int i = 0; i < students.size(); i++) {
+            if (students.get(i).name.equals(name)) {
+                students.remove(i);
+                removed = true;
+            }
+        }
+        if (removed) {
+            System.out.println(name + " removed from the student list.");
+        } else {
+            System.out.println("Student not found");
+        }
     }
 
     public String getStudentList() {
@@ -29,6 +43,14 @@ public class BetterStudentManager {
         // looping through the list of students
         //
         // Replace the following line with your implementation
-        return null;
+
+        StringBuilder studentDetail = new StringBuilder();
+        for (Student student : students) {
+            studentDetail.append(student.name);
+            studentDetail.append(" ");
+            studentDetail.append(student.grade);
+            studentDetail.append("\n");
+        }
+        return studentDetail.toString();
     }
 }

@@ -48,7 +48,7 @@ public class Main {
         System.out.print("Enter student name: ");
         String name = scanner.nextLine();
         manager.removeStudent(name);
-        System.out.println("Student removed");
+      //  System.out.println("Student removed");
         mainMenu();
     }
 
